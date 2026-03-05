@@ -2,7 +2,7 @@
 title: "VRCO1 Neutralization Report"
 author: "Marian Mumin"
 date: "`r Sys.Date()`"
-output: html_document
+output: pdf_document
 ---
 
 ```{r, read-config, include = FALSE}
@@ -30,7 +30,7 @@ file = here::here("output/data_clean.rds")
 
 ## Tabular Analysis 
 
-characteristics of the `r nrow(data)` viruses from the CATNAP database are displayed in the table below 
+Some characteristics of the `r nrow(data)` viruses from the CATNAP database are displayed in the table below 
 
 
 ``` {r, table1}
@@ -57,13 +57,13 @@ knitr::include_graphics(
 
 ``` {r, fit-primary-model}
 both_regression_tables_filename <- paste0(
-  "both_regression_tables_config", 
+  "both_regression_table", 
   WHICH_CONFIG, 
   ".rds"
 )
 
 both_regression_tables <- readRDS(
-  file = here::here("output", both_regression_tables_filename)
+  here::here("output", "both_regression_table.rds")
   ) 
 both_regression_tables$primary
 ```
