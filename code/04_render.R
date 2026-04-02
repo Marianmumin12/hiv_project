@@ -8,7 +8,7 @@ report_filename <- paste0(
   "hiv_report_config_",
   "cutpoint", config_list$cutpoint, "_",
   "production", config_list$production,
-  ".html"
+  ".pdf"
 )
 
 # rendering a report in production mode

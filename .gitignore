@@ -1,2 +1,4 @@
 output/*.rds
 output/*.png
+.Rproj.user
+

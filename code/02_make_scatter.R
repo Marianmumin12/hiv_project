@@ -10,7 +10,7 @@ Scatterplot <-
   ggplot(data, aes(x = shield_glycans, y = ab_resistance)) +
     geom_point() +
     geom_smooth(method = lm) +
-    theme_bw()
+    theme_bwr
 
 ggsave(
   here::here("output/scatterplot.png"), 

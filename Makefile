@@ -17,11 +17,12 @@ output/scatterplot.png: code/02_make_scatter.R output/data_clean.rds
 .PHONY: descriptive_analysis
 descriptive_analysis: output/table_one.rds output/scatterplot.png
 
-output/both_models_config_${WHICH_CONFIG}.rds \output/both_regression_tables_config_${WHICH_CONFIG}.rds: \code/03_models.R output/data_clean.rds
+output/both_models_config_${WHICH_CONFIG}.rds \
+output/both_regression_tables_config_${WHICH_CONFIG}.rds: code/03_models.R output/data_clean.rds
 	Rscript code/03_models.R
 	
 .PHONY: regression_analysis
-regression_analysis: output/both_models_config_${WHICH_CONFIG} \
+regression_analysis: output/both_models_config_${WHICH_CONFIG}.rds \
 	output/both_regression_tables_config_${WHICH_CONFIG}.rds
 
 .PHONY: clean
